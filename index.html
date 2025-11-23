@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shawarma Fusion | Best Shawarma in Guelph</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Config & Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#F97316', // Orange-500
+                            red: '#DC2626',    // Red-600
+                            dark: '#1F2937',   // Gray-800
+                            light: '#F3F4F6',  // Gray-100
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+        /* HERO SECTION - Imagen de fondo oscura de parrilla/carne */
+        .hero-bg {
+            background-color: #1F2937; /* Color de respaldo si falla la imagen */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .fusion-card:hover .card-img {
+            transform: scale(1.05);
+        }
+        .card-img {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <i class="fa-solid fa-fire text-brand-orange text-2xl group-hover:rotate-12 transition-transform"></i>
+                <div>
+                    <h1 class="font-heading text-2xl font-bold uppercase tracking-wide text-brand-dark">Shawarma <span class="text-brand-orange">Fusion</span></h1>
+                    <p class="text-xs text-gray-500 -mt-1 tracking-widest">GUELPH, ON</p>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#home" class="hover:text-brand-orange transition-colors">Home</a>
+                <a href="#menu" class="hover:text-brand-orange transition-colors">Menu</a>
+                <a href="#about" class="hover:text-brand-orange transition-colors">Our Story</a>
+                <a href="#location" class="hover:text-brand-orange transition-colors">Location</a>
+                <button onclick="orderNow()" class="bg-brand-red text-white px-6 py-2 rounded-full hover:bg-red-700 transition-colors shadow-lg animate-pulse">
+                    Order Now
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-brand-dark">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full top-16 shadow-lg">
+            <div class="flex flex-col p-4 gap-4 text-center">
+                <a href="#home" class="mobile-link py-2 hover:bg-gray-50">Home</a>
+                <a href="#menu" class="mobile-link py-2 hover:bg-gray-50">Menu</a>
+                <a href="#about" class="mobile-link py-2 hover:bg-gray-50">Our Story</a>
+                <a href="#location" class="mobile-link py-2 hover:bg-gray-50">Location</a>
+                <button onclick="orderNow()" class="bg-brand-red text-white py-3 rounded-lg w-full">Order Online</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero-bg h-screen flex items-center justify-center text-white pt-16">
+        <div class="container mx-auto px-4 text-center">
+            <span class="bg-brand-orange text-white px-3 py-1 rounded-full text-sm font-bold tracking-wide uppercase mb-4 inline-block">Voted #1 in Guelph</span>
+            <h1 class="font-heading text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                Authentic Taste.<br>
+                <span class="text-brand-orange">Modern Fusion.</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-2xl mx-auto">
+                Experience the best Shawarma in Guelph. From classic wraps to our signature Shawarma Poutine, we bring the heat to Ontario.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#menu" class="bg-brand-red px-8 py-4 rounded-full font-bold text-lg hover:bg-red-700 transition transform hover:-translate-y-1 shadow-xl">
+                    View Menu
+                </a>
+                <a href="#location" class="bg-white text-brand-dark px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 transition transform hover:-translate-y-1 shadow-xl">
+                    Visit Us
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-4 text-brand-orange text-2xl">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Fresh Ingredients</h3>
+                    <p class="text-gray-600">Locally sourced vegetables from Ontario farms and premium quality meats marinated daily.</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-4 text-brand-orange text-2xl">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Authentic & Halal</h3>
+                    <p class="text-gray-600">100% Halal certified. Slow-roasted on a vertical spit for that perfect, juicy flavor.</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-4 text-brand-orange text-2xl">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <h3 class="font-heading text-xl font-bold mb-2">Fusion Twists</h3>
+                    <p class="text-gray-600">We blend Middle Eastern tradition with Canadian classics like our famous Poutine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="font-heading text-4xl font-bold text-brand-dark mb-4">Our Favorites</h2>
+                <div class="h-1 w-20 bg-brand-orange mx-auto"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Item 1: Chicken Wrap -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden fusion-card group">
+                    <div class="h-64 overflow-hidden relative">
+                        <!-- NUEVA IMAGEN: Chicken Wrap -->
+                        <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x600?text=Chicken+Wrap'"
+                             alt="Chicken Shawarma" class="w-full h-full object-cover card-img">
+                        <div class="absolute top-4 right-4 bg-brand-orange text-white font-bold px-3 py-1 rounded-lg shadow">$11.99</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-2xl font-bold mb-2">Chicken Shawarma Wrap</h3>
+                        <p class="text-gray-600 mb-4">Thinly sliced marinated chicken, garlic sauce, pickles, and turnips wrapped in warm pita.</p>
+                        <button onclick="orderNow('Chicken Shawarma')" class="w-full border-2 border-brand-dark text-brand-dark font-bold py-2 rounded-lg hover:bg-brand-dark hover:text-white transition">Add to Order</button>
+                    </div>
+                </div>
+
+                <!-- Item 2: Beef Plate -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden fusion-card group">
+                    <div class="h-64 overflow-hidden relative">
+                        <!-- NUEVA IMAGEN: Beef Plate -->
+                        <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x600?text=Beef+Plate'"
+                             alt="Beef Shawarma Plate" class="w-full h-full object-cover card-img">
+                         <div class="absolute top-4 right-4 bg-brand-orange text-white font-bold px-3 py-1 rounded-lg shadow">$15.99</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-2xl font-bold mb-2">Beef Shawarma Plate</h3>
+                        <p class="text-gray-600 mb-4">Served with savory rice, fattoush salad, hummus, garlic sauce, and fresh pita bread.</p>
+                        <button onclick="orderNow('Beef Plate')" class="w-full border-2 border-brand-dark text-brand-dark font-bold py-2 rounded-lg hover:bg-brand-dark hover:text-white transition">Add to Order</button>
+                    </div>
+                </div>
+
+                <!-- Item 3: Fusion Poutine -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden fusion-card group">
+                    <div class="h-64 overflow-hidden relative">
+                        <!-- IMAGEN: Fries/Poutine -->
+                        <img src="https://images.unsplash.com/photo-1586805608485-add336722759?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x600?text=Poutine'"
+                             alt="Shawarma Poutine" class="w-full h-full object-cover card-img">
+                        <span class="absolute top-4 left-4 bg-brand-red text-white text-xs font-bold px-2 py-1 rounded uppercase">Must Try</span>
+                         <div class="absolute top-4 right-4 bg-brand-orange text-white font-bold px-3 py-1 rounded-lg shadow">$13.99</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-2xl font-bold mb-2">Fusion Poutine</h3>
+                        <p class="text-gray-600 mb-4">Crispy golden fries topped with cheese curds, rich gravy, and your choice of chicken or beef shawarma.</p>
+                        <button onclick="orderNow('Fusion Poutine')" class="w-full border-2 border-brand-dark text-brand-dark font-bold py-2 rounded-lg hover:bg-brand-dark hover:text-white transition">Add to Order</button>
+                    </div>
+                </div>
+
+                <!-- Item 4: Falafel -->
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden fusion-card group">
+                    <div class="h-64 overflow-hidden relative">
+                        <!-- NUEVA IMAGEN: Falafel (Plato de hummus/falafel más estable) -->
+                        <img src="https://images.unsplash.com/photo-1547056961-3c94d0f51c46?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x600?text=Falafel'"
+                             alt="Falafel Wrap" class="w-full h-full object-cover card-img">
+                        <div class="absolute top-4 right-4 bg-brand-orange text-white font-bold px-3 py-1 rounded-lg shadow">$10.99</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-heading text-2xl font-bold mb-2">Crispy Falafel Wrap</h3>
+                        <p class="text-gray-600 mb-4">Vegetarian delight! Ground chickpeas and herbs fried to perfection, with tahini and fresh veggies.</p>
+                        <button onclick="orderNow('Falafel Wrap')" class="w-full border-2 border-brand-dark text-brand-dark font-bold py-2 rounded-lg hover:bg-brand-dark hover:text-white transition">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block text-brand-orange font-bold border-b-2 border-brand-orange hover:text-brand-red hover:border-brand-red transition">View Full Menu PDF</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-brand-orange opacity-10 rounded-full blur-3xl"></div>
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-12 relative z-10">
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                     onerror="this.src='https://placehold.co/800x600?text=Chef'"
+                     alt="Chef preparing Shawarma" class="rounded-lg shadow-2xl border-4 border-brand-orange">
+            </div>
+            <div class="md:w-1/2">
+                <h2 class="font-heading text-4xl font-bold mb-6">Guelph's Favorite Shawarma Spot</h2>
+                <p class="text-gray-300 mb-6 text-lg leading-relaxed">
+                    Located in the heart of Guelph, <strong>Shawarma Fusion</strong> was born from a passion for authentic Middle Eastern flavors and the vibrant Canadian food scene.
+                </p>
+                <p class="text-gray-300 mb-8 text-lg leading-relaxed">
+                    We don't just serve food; we serve an experience. Whether you are a University of Guelph student looking for a late-night bite, or a family looking for a healthy dinner, our doors are open. We marinate our meats for 24 hours and bake our bread fresh daily.
+                </p>
+                <div class="flex gap-4">
+                    <div class="text-center">
+                        <span class="block text-3xl font-bold text-brand-orange">5k+</span>
+                        <span class="text-sm text-gray-400">Happy Customers</span>
+                    </div>
+                    <div class="h-12 w-px bg-gray-600"></div>
+                    <div class="text-center">
+                        <span class="block text-3xl font-bold text-brand-orange">100%</span>
+                        <span class="text-sm text-gray-400">Halal Certified</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location & Contact -->
+    <section id="location" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row shadow-2xl rounded-2xl overflow-hidden">
+                <!-- Info -->
+                <div class="md:w-1/3 bg-gray-900 text-white p-10 flex flex-col justify-center">
+                    <h2 class="font-heading text-3xl font-bold mb-8">Visit Us</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-location-dot text-brand-orange mt-1 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Address</h4>
+                                <p class="text-gray-400">123 Wyndham St N,<br>Guelph, ON N1H 4E9</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-clock text-brand-orange mt-1 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Opening Hours</h4>
+                                <p class="text-gray-400">Mon - Sun: 11:00 AM - 11:00 PM</p>
+                                <p class="text-brand-orange text-sm font-bold mt-1">Open Late Fridays!</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <i class="fa-solid fa-phone text-brand-orange mt-1 text-xl"></i>
+                            <div>
+                                <h4 class="font-bold text-lg">Contact</h4>
+                                <p class="text-gray-400">(519) 555-0199</p>
+                                <p class="text-gray-400">hello@shawarmafusionguelph.ca</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Map Placeholder (Image) -->
+                <div class="md:w-2/3 bg-gray-200 relative min-h-[400px]">
+                    <img src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80" alt="Map Location" class="w-full h-full object-cover opacity-80">
+                    <div class="absolute inset-0 flex items-center justify-center bg-black bg-opacity-30">
+                         <a href="https://maps.google.com/?q=Guelph,Ontario" target="_blank" class="bg-white text-gray-900 px-6 py-3 rounded-lg font-bold hover:bg-brand-orange hover:text-white transition shadow-lg">
+                            <i class="fa-solid fa-map-location-dot mr-2"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-gray-400 py-10 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center gap-6 mb-6">
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-orange hover:text-white transition"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-orange hover:text-white transition"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand-orange hover:text-white transition"><i class="fa-brands fa-tiktok"></i></a>
+            </div>
+            <p class="mb-2">&copy; 2023 Shawarma Fusion Guelph. All rights reserved.</p>
+            <p class="text-sm text-gray-600">Designed with <i class="fa-solid fa-heart text-red-600"></i> in Ontario.</p>
+        </div>
+    </footer>
+
+    <!-- Order Modal (Simple Alert for Demo) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-green-600 text-white px-6 py-4 rounded-lg shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i class="fa-solid fa-check-circle text-xl"></i>
+        <div>
+            <h4 class="font-bold">Item Added!</h4>
+            <p class="text-sm text-green-100">Proceed to checkout to finish order.</p>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu when clicking a link
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Order Simulation
+        function orderNow(item) {
+            const toast = document.getElementById('toast');
+            if(item) {
+                toast.querySelector('p').innerText = `${item} added to cart.`;
+            } else {
+                toast.querySelector('p').innerText = "Redirecting to online ordering...";
+            }
+            
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
